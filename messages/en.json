@@ -1,0 +1,305 @@
+{
+  "app": {
+    "name": "Money Manager",
+    "shortName": "Money",
+    "description": "A personal app for managing spending, savings and investments"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "expenses": "Expenses",
+    "savings": "Savings",
+    "investments": "Invest",
+    "settings": "Settings"
+  },
+  "screens": {
+    "home": { "title": "Home" },
+    "expenses": { "title": "Expenses" },
+    "savings": { "title": "Savings" },
+    "investments": { "title": "Investments" },
+    "settings": { "title": "Settings" }
+  },
+  "home": {
+    "totalBalance": "Total balance",
+    "accounts": "Accounts",
+    "thisMonth": "This month",
+    "recent": "Recent activity",
+    "viewAll": "View all",
+    "empty": "No transactions yet. Add your first one",
+    "expenseShare": "Expenses as a share of income",
+    "savings": "Savings:"
+  },
+  "expenses": {
+    "spending": "Spending",
+    "period": {
+      "label": "Period",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "noSpending": "No spending in this period",
+    "transactions": "Transactions",
+    "search": "Search notes or categories",
+    "filter": "Filter",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "showMore": "Show more",
+    "noResults": "No results",
+    "emptyList": "No transactions yet"
+  },
+  "categories": {
+    "title": "Categories",
+    "new": "New category",
+    "edit": "Edit category",
+    "emptyTitle": "No categories yet",
+    "emptyHint": "Create categories to track your spending, with an optional monthly budget for each",
+    "createFirst": "Create your first category",
+    "thisMonth": "Spent this month",
+    "uncategorized": "Uncategorized",
+    "ofBudget": "of {amount}",
+    "remaining": "{amount} left",
+    "over": "Over by {amount}",
+    "name": "Category name",
+    "icon": "Icon",
+    "color": "Color",
+    "budget": "Monthly budget (optional)",
+    "withdraw": {
+      "title": "Instant withdrawal",
+      "hint": "Takes the budget out of your balance right now",
+      "from": "Withdraw from",
+      "note": "Budget withdrawal: {name}"
+    },
+    "delete": "Delete category",
+    "deleteConfirm": "Delete this category?",
+    "deleteHint": "Its transactions stay and become “Uncategorized”, and its budget goes away.",
+    "errors": {
+      "empty": "Enter a category name",
+      "tooLong": "The name is longer than 24 characters",
+      "duplicate": "A category with this name already exists",
+      "budget": "Enter a valid amount or leave it empty"
+    }
+  },
+  "filters": {
+    "title": "Filter transactions",
+    "type": "Type",
+    "category": "Category",
+    "account": "Account",
+    "all": "All",
+    "clear": "Clear filters"
+  },
+  "details": {
+    "title": "Transaction details",
+    "date": "Date and time",
+    "account": "Account",
+    "category": "Category",
+    "note": "Note",
+    "noNote": "No note",
+    "amount": "Amount",
+    "delete": "Delete transaction",
+    "deleteConfirm": "Delete this transaction?",
+    "deleteHint": "Its effect on the account balance will be reversed.",
+    "toAccount": "To account",
+    "toSavings": "To savings",
+    "deleteSavings": "{amount} will be taken out of your savings"
+  },
+  "income": {
+    "kind": {
+      "label": "Income type",
+      "salary": "Salary",
+      "other": "Other income"
+    },
+    "splitPreview": "{account} to account and {savings} to savings"
+  },
+  "savings": {
+    "balance": "Savings balance",
+    "thisMonth": "this month",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "growth": "Balance growth",
+    "growthChart": "Savings balance at the end of each month",
+    "noSavings": "No savings yet",
+    "rate": {
+      "title": "Savings rate",
+      "value": "{saved}% saved / {spent}% spending",
+      "decrease": "Decrease rate",
+      "increase": "Increase rate",
+      "hint": "Applies to new salaries only"
+    },
+    "history": "Savings history",
+    "empty": "No savings activity yet",
+    "kind": {
+      "salary_split": "From salary",
+      "deposit": "Deposit",
+      "withdraw": "Withdrawal"
+    },
+    "move": {
+      "depositTitle": "Deposit into savings",
+      "withdrawTitle": "Withdraw from savings",
+      "from": "From account",
+      "to": "To account",
+      "approx": "≈ {amount}",
+      "available": "Available: {amount}"
+    },
+    "errors": {
+      "exceeds": "The amount is more than your available savings"
+    },
+    "details": {
+      "title": "Movement details",
+      "type": "Type",
+      "date": "Date and time",
+      "account": "Account",
+      "note": "Note",
+      "noNote": "No note",
+      "amount": "Amount",
+      "splitHint": "Removed together with the salary from the Expenses screen",
+      "delete": "Delete movement",
+      "deleteConfirm": "Delete this movement?",
+      "deleteHintDeposit": "The amount goes back to the account and leaves your savings.",
+      "deleteHintWithdraw": "The amount goes back to your savings and leaves the account."
+    }
+  },
+  "icons": {
+    "food": "Food",
+    "transport": "Transport",
+    "bills": "Bills",
+    "shopping": "Shopping",
+    "health": "Health",
+    "home": "Home",
+    "fun": "Fun",
+    "education": "Education",
+    "travel": "Travel",
+    "gifts": "Gifts",
+    "phone": "Phone",
+    "other": "Other"
+  },
+  "colors": {
+    "blue": "Blue",
+    "sky": "Sky",
+    "teal": "Teal",
+    "green": "Green",
+    "violet": "Violet",
+    "pink": "Pink",
+    "orange": "Orange",
+    "slate": "Gray"
+  },
+  "accounts": {
+    "cash": "Cash",
+    "bank": "Bank",
+    "card": "Visa"
+  },
+  "tx": {
+    "add": "Add",
+    "type": "Type",
+    "income": "Income",
+    "expense": "Expense",
+    "amount": "Amount",
+    "account": "Account",
+    "category": "Category",
+    "note": "Note (optional)",
+    "save": "Save",
+    "cancel": "Close",
+    "budgetLeft": "{amount} left in this category's budget",
+    "budgetOver": "This transaction goes over the budget by {amount}"
+  },
+  "currency": {
+    "DZD": "DZD",
+    "SAR": "SAR",
+    "USD": "$"
+  },
+  "settings": {
+    "language": "Language",
+    "mainCurrency": {
+      "title": "App currency",
+      "hint": "Every amount in the app is shown in this currency. The dollar rate moves to the usual rate of the new currency: check it below. Existing amounts are not converted.",
+      "DZD": "Algerian dinar",
+      "SAR": "Saudi riyal"
+    },
+    "rate": {
+      "title": "Dollar rate",
+      "inputLabel": "Dollar rate in the main currency",
+      "current": "$1 = {rate} {currency}",
+      "hint": "Used to convert dollar accounts to the main currency",
+      "save": "Save rate",
+      "error": "Enter a number between {min} and {max} (up to two decimals)"
+    },
+    "accounts": {
+      "title": "Accounts",
+      "add": "New account",
+      "newTitle": "New account",
+      "editTitle": "Edit account",
+      "type": "Type",
+      "currency": "Currency",
+      "name": "Name (optional)",
+      "nameHint": "Leave empty to use the default name of the type",
+      "opening": "Opening balance (optional)",
+      "openingHint": "Not a transaction: it doesn't count in the month's income or in the history",
+      "balance": "Current balance",
+      "create": "Create account",
+      "rename": "Name",
+      "saveName": "Save name",
+      "delete": "Delete account",
+      "deleteTitle": "Delete this account?",
+      "deleteHintBalance": "Its opening balance goes with it",
+      "deleteHintFinal": "This can't be undone",
+      "cannotDelete": {
+        "last": "The last account can't be deleted: at least one must remain",
+        "hasTransactions": "An account with transactions can't be deleted",
+        "hasSavings": "An account linked to savings movements (deposits or withdrawals) can't be deleted"
+      },
+      "errors": {
+        "tooLong": "The name is longer than 24 characters",
+        "duplicate": "Another account already has this name",
+        "needsName": "You already have an account with the default name, give this one a name",
+        "invalidBalance": "Enter a valid balance (0 or more)"
+      }
+    },
+    "backup": {
+      "title": "Backup",
+      "hint": "Your data lives on this device only. Export a backup from time to time",
+      "export": "Export backup",
+      "import": "Import backup",
+      "last": "Last backup: {date}",
+      "never": "No export yet",
+      "exported": "The file was downloaded",
+      "fileInput": "Choose the backup file",
+      "importTitle": "Import backup",
+      "importWarn": "This replaces all your current data. A copy of the current data is kept before it is replaced",
+      "summary": "What the file contains",
+      "fileDate": "File date",
+      "unknownDate": "Unknown",
+      "accounts": "Accounts",
+      "transactions": "Transactions",
+      "categories": "Categories",
+      "savings": "Savings movements",
+      "confirmImport": "Replace data",
+      "importDone": "Backup imported",
+      "errors": {
+        "invalid": "This file isn't a backup of the app. Nothing was changed",
+        "tooLarge": "The file is too large (5 MB at most). Nothing was changed",
+        "read": "The file couldn't be read. Nothing was changed"
+      }
+    },
+    "data": {
+      "title": "Data",
+      "reset": "Erase all data",
+      "resetTitle": "Erase all data?",
+      "resetWarn": "All accounts, transactions, categories and savings will be deleted for good and the app goes back to its defaults. This can't be undone",
+      "resetSuggest": "We suggest exporting a backup first",
+      "exportNow": "Export now",
+      "confirmReset": "Erase",
+      "resetDone": "Data erased"
+    }
+  },
+  "language": {
+    "ar": "العربية",
+    "en": "English"
+  },
+  "common": {
+    "comingSoon": "Coming soon",
+    "comingSoonHint": "This screen is under construction",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirmDelete": "Confirm delete"
+  }
+}
