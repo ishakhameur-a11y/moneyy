@@ -17,9 +17,8 @@ const STORAGE_KEY = "money-app:v1";
 // One slot, replaced by every import: what the data was just before it was replaced.
 export const BEFORE_IMPORT_KEY = "money-app:v1:before-import";
 
-export const DEFAULT_USD_RATE = 135;
 /** Riyals per dollar (the riyal is pegged). */
-export const DEFAULT_SAR_USD_RATE = 3.75;
+export const DEFAULT_USD_RATE = 3.75;
 export const DEFAULT_SAVINGS_PCT = 50;
 
 /** Written in every exported file so an import can tell it is ours. */
@@ -36,7 +35,7 @@ export function createDefaultData(): AppData {
     transactions: [],
     categories: [],
     savings: [],
-    settings: { mainCurrency: "DZD", usdRate: DEFAULT_USD_RATE, savingsPct: DEFAULT_SAVINGS_PCT, lastBackupAt: null },
+    settings: { usdRate: DEFAULT_USD_RATE, savingsPct: DEFAULT_SAVINGS_PCT, lastBackupAt: null },
   };
 }
 
@@ -219,8 +218,10 @@ export function migrate(raw: unknown): AppData | null {
   const accounts = readList(value.accounts, (item) => readAccount(item, version));
   if (accounts.length === 0 || !isRecord(value.settings)) return null;
 
-  const { usdRate, savingsPct, lastBackupAt, mainCurrency } = value.settings;
-  if (!isFiniteNumber(usdRate) || usdRate <= 0) return null;
+  const { usdRate: savedRate, savingsPct, lastBackupAt, mainCurrency } = value.settings;
+  if (!isFiniteNumber(savedRate) || savedRate <= 0) return null;
+  // Saves made while the app was in dinars hold a dinar rate: back to the riyal rate.
+  const usdRate = mainCurrency === "SAR" ? savedRate : DEFAULT_USD_RATE;
 
   const accountIds = new Set(accounts.map((account) => account.id));
 
@@ -259,8 +260,6 @@ export function migrate(raw: unknown): AppData | null {
     categories,
     savings,
     settings: {
-      // Added after version 4 without a bump: a file without it stays in dinars.
-      mainCurrency: mainCurrency === "SAR" ? "SAR" : "DZD",
       usdRate,
       // A percentage outside 0–100 (or none, before version 3) goes back to the default.
       savingsPct:

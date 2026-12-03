@@ -202,18 +202,11 @@
     "budgetOver": "This transaction goes over the budget by {amount}"
   },
   "currency": {
-    "DZD": "DZD",
     "SAR": "SAR",
     "USD": "$"
   },
   "settings": {
     "language": "Language",
-    "mainCurrency": {
-      "title": "App currency",
-      "hint": "Every amount in the app is shown in this currency. The dollar rate moves to the usual rate of the new currency: check it below. Existing amounts are not converted.",
-      "DZD": "Algerian dinar",
-      "SAR": "Saudi riyal"
-    },
     "rate": {
       "title": "Dollar rate",
       "inputLabel": "Dollar rate in the main currency",

@@ -12,11 +12,10 @@ const focusRing =
 export function ExchangeRateCard() {
   const { ready, data } = useStore();
   const rate = data.settings.usdRate;
-  const currency = data.settings.mainCurrency;
 
   // The form starts from the saved rate. A new key restarts it when the saved data arrives
   // after mount, or when the rate changes from outside (import, erase).
-  return <RateForm key={`${ready}-${rate}-${currency}`} rate={rate} />;
+  return <RateForm key={`${ready}-${rate}`} rate={rate} />;
 }
 
 function RateForm({ rate }: { rate: number }) {

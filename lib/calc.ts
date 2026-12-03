@@ -1,6 +1,5 @@
 import type { Language } from "@/lib/i18n/config";
 import { formatDate, formatMonthShort, formatWeekday } from "./format";
-import { DEFAULT_SAR_USD_RATE, DEFAULT_USD_RATE } from "./storage";
 import {
   ACCOUNT_NAME_MAX,
   CATEGORY_NAME_MAX,
@@ -11,7 +10,6 @@ import {
   type CategoryInput,
   type Currency,
   type IncomeKind,
-  type MainCurrency,
   type SavingsEntry,
   type SpendingPeriod,
   type Transaction,
@@ -493,19 +491,6 @@ export function withUsdRate(data: AppData, rate: number): AppData {
   const next = round2(rate);
   if (next === data.settings.usdRate) return data;
   return { ...data, settings: { ...data.settings, usdRate: next } };
-}
-
-/** Same object when the currency didn't change. The dollar rate moves to the new currency's default. */
-export function withMainCurrency(data: AppData, currency: MainCurrency): AppData {
-  if (currency === data.settings.mainCurrency) return data;
-  return {
-    ...data,
-    settings: {
-      ...data.settings,
-      mainCurrency: currency,
-      usdRate: currency === "SAR" ? DEFAULT_SAR_USD_RATE : DEFAULT_USD_RATE,
-    },
-  };
 }
 
 export function withBackupDone(data: AppData, now: Date): AppData {

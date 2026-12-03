@@ -34,7 +34,6 @@ import {
   updateCategoryInData,
   isValidUsdRate,
   withBackupDone,
-  withMainCurrency,
   withSavingsPct,
   withUsdRate,
   type AccountNameError,
@@ -42,7 +41,7 @@ import {
   type DeleteAccountBlock,
 } from "./calc";
 import { accountName } from "./accounts";
-import { fillTemplate, setActiveMainCurrency } from "./format";
+import { fillTemplate } from "./format";
 import { useI18n } from "./i18n/provider";
 import { createDefaultData, loadData, saveBeforeImport, saveData } from "./storage";
 import type {
@@ -51,7 +50,6 @@ import type {
   CategoryInput,
   Currency,
   IncomeKind,
-  MainCurrency,
   TransactionType,
 } from "./types";
 
@@ -104,7 +102,7 @@ interface StoreValue {
   deleteTransaction: (id: string) => void;
   /**
    * With `withdrawFromAccountId` and a budget, the budget is also taken out of that account right
-   * away, as an expense with no category.
+   * away, as an expense in the new category (so its bar shows it as spent).
    */
   addCategory: (input: CategoryInput, withdrawFromAccountId?: string | null) => CategoryResult;
   updateCategory: (id: string, input: CategoryInput) => CategoryResult;
@@ -132,9 +130,7 @@ interface StoreValue {
   deleteAccount: (id: string) => DeleteAccountResult;
   /** Dinars per dollar, 1 to 10000. Returns false when refused. */
   setUsdRate: (rate: number) => boolean;
-  /** Switches the currency every amount is shown in (amounts are not converted). */
-  setMainCurrency: (currency: MainCurrency) => void;
-  /** The short label of a currency ("DZD" is the main currency, so it follows the setting). */
+  /** The short label of a currency ("DZD" is the main currency, shown as the riyal). */
   currencyLabel: (currency: Currency) => string;
   /** Replaces everything (after an import). The previous data is kept in one backup slot. */
   replaceAllData: (data: AppData) => void;
@@ -209,7 +205,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (input: CategoryInput, withdrawFromAccountId?: string | null): CategoryResult => {
       const error = categoryNameError(latest.current.categories, input.name);
       if (error) return { ok: false, error };
-      let next = addCategoryToData(latest.current, { id: createId(), ...input });
+      const categoryId = createId();
+      let next = addCategoryToData(latest.current, { id: categoryId, ...input });
 
       const account = withdrawFromAccountId
         ? next.accounts.find((item) => item.id === withdrawFromAccountId)
@@ -224,7 +221,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             accountId: account.id,
             date: new Date().toISOString(),
             note: fillTemplate(tRef.current("categories.withdraw.note"), { name: input.name.trim() }),
-            categoryId: null,
+            categoryId,
             incomeKind: null,
             savingsShare: 0,
           },
@@ -357,11 +354,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [commit],
   );
 
-  const setMainCurrency = useCallback(
-    (currency: MainCurrency) => commit(withMainCurrency(latest.current, currency)),
-    [commit],
-  );
-
   const replaceAllData = useCallback(
     (next: AppData) => {
       saveBeforeImport(latest.current);
@@ -377,9 +369,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => commit(withBackupDone(latest.current, new Date())),
     [commit],
   );
-
-  // Before the children render, so every amount they format already uses the saved currency.
-  setActiveMainCurrency(data.settings.mainCurrency);
 
   const value = useMemo<StoreValue>(() => {
     const month = monthTotalsDZD(data, new Date());
@@ -405,9 +394,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       renameAccount,
       deleteAccount,
       setUsdRate,
-      setMainCurrency,
       currencyLabel: (currency) =>
-        tRef.current(`currency.${currency === "DZD" ? data.settings.mainCurrency : currency}`),
+        tRef.current(`currency.${currency === "DZD" ? "SAR" : currency}`),
       replaceAllData,
       resetAllData,
       markBackupDone,
@@ -428,8 +416,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     renameAccount,
     deleteAccount,
     setUsdRate,
-    setMainCurrency,
-    t,
     replaceAllData,
     resetAllData,
     markBackupDone,

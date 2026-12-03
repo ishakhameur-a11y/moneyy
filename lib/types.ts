@@ -4,9 +4,8 @@ import type { CategoryIconKey } from "./categoryIcons";
 export type { CategoryColorKey, CategoryIconKey };
 
 export type Currency = "DZD" | "USD";
-/** The app's main currency. Internally the "DZD" currency means "the main currency". */
-export type MainCurrency = "DZD" | "SAR";
-export const MAIN_CURRENCIES = ["DZD", "SAR"] as const;
+// The app's only main currency is the Saudi riyal. The "DZD" key is kept as the internal name of
+// "the main currency" so that older saves and backups keep loading; it is always shown as SAR.
 export type AccountType = "cash" | "bank" | "card";
 export type TransactionType = "income" | "expense";
 export type IncomeKind = "salary" | "other";
@@ -75,9 +74,7 @@ export interface SavingsEntry {
 }
 
 export interface Settings {
-  /** The main currency shown everywhere (what the "DZD" amounts are displayed in). */
-  mainCurrency: MainCurrency;
-  /** Main-currency units per 1 US dollar. */
+  /** Riyals per 1 US dollar. */
   usdRate: number;
   /** Share of each new salary that goes to the savings: a whole number from 0 to 100. */
   savingsPct: number;

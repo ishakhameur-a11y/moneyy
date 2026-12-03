@@ -1,5 +1,5 @@
 import { MESSAGES, type Language } from "@/lib/i18n/config";
-import type { Currency, MainCurrency, SpendingPeriod } from "./types";
+import type { Currency, SpendingPeriod } from "./types";
 
 // Latin digits in both languages.
 const LOCALES: Record<Language, string> = {
@@ -7,19 +7,14 @@ const LOCALES: Record<Language, string> = {
   en: "en-US",
 };
 
-const FRACTION_DIGITS: Record<Currency | MainCurrency, number> = { DZD: 0, SAR: 2, USD: 2 };
+// "DZD" is the internal key of the main currency, which is always the Saudi riyal.
+type Shown = "SAR" | "USD";
 
-// The "DZD" amounts of the app are in the main currency. The store keeps this in step with the
-// saved settings before its children render, so every formatMoney(..., "DZD", ...) follows it.
-let activeMainCurrency: MainCurrency = "DZD";
-
-export function setActiveMainCurrency(currency: MainCurrency): void {
-  activeMainCurrency = currency;
+export function resolveCurrency(currency: Currency): Shown {
+  return currency === "DZD" ? "SAR" : "USD";
 }
 
-export function resolveCurrency(currency: Currency): Currency | MainCurrency {
-  return currency === "DZD" ? activeMainCurrency : currency;
-}
+const FRACTION_DIGITS: Record<Shown, number> = { SAR: 2, USD: 2 };
 
 const MINUS = "\u2212";
 const NO_BREAK_SPACE = "\u00A0";
